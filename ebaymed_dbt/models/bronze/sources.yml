@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: ebay_source
+    database: EBAYMEDICAL_DB
+    schema: RAW
+    tables:
+      - name: RAW_EBAY_MEDICAL 
+
+  - name: ali_source
+    database: EBAYMEDICAL_DB
+    schema: RAW
+    tables:
+      - name: RAW_ALIEXPRESS_MEDICAL 

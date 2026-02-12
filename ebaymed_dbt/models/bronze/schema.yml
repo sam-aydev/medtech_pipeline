@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: bronze_layer
+    description: "Bronze Layer"
+    columns:
+      - name: url
+        description: "Listing url"
+        data_tests:
+          - not_null
+          # - dbt_utils.accepted_range:
+          #     min_value: 10
+
+      - name: scraped_at
+        description: "The timestamp spider grabbed the data"
+        data_tests:
+          - not_null
+
+      - name: filename
+        description: "The source json file from minio"
+        data_tests:
+          - not_null
+  

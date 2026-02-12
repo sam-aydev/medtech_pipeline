@@ -1,0 +1,10 @@
+scrapy
+scrapeops-python-sdk
+urllib3
+snowflake-connector-python
+dbt-snowflake
+boto3
+botocore
+
+
+

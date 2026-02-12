@@ -1,0 +1,45 @@
+name: dbt CI Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  DBT_PROFILES_DIR: ./ebaymed_dbt
+  SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+  SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
+  SNOWFLAKE_PASSWORD: ${{ secrets.SNOWFLAKE_PASSWORD }}
+  SNOWFLAKE_ROLE: ${{ secrets.SNOWFLAKE_ROLE }}
+  SNOWFLAKE_WAREHOUSE: ${{ secrets.SNOWFLAKE_WAREHOUSE }}
+  SNOWFLAKE_DATABASE: ${{ secrets.SNOWFLAKE_DATABASE }}
+  SNOWFLAKE_SCHEMA: ${{ secrets.SNOWFLAKE_SCHEMA }}
+
+jobs:
+  dbt_test:
+    name: dbt Build & Test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./ebaymed_dbt
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Install Dependencies
+        run: |
+          pip install dbt-snowflake
+          # Change directory to where your dbt_project.yml lives
+          cd ebaymed_dbt && dbt deps
+
+      - name: dbt Debug (Checks connection)
+        run: cd ebaymed_dbt && dbt debug
+
+      - name: Run dbt Build
+        run: cd ebaymed_dbt && dbt build
